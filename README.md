@@ -41,6 +41,19 @@ robot --outputdir results Tests\04_UI
 
 The UI suites use Chrome and Selenium Manager to locate a compatible driver.
 
+## GitHub Actions
+
+The `Live microsite tests` workflow runs manually from the Actions tab and only on
+the `main` branch. In repository settings, create an environment named
+`microsite-live` and configure:
+
+- Environment variable `MICROSITE_URL` with the microsite root URL.
+- Environment secrets `APP_API_KEY`, `ASSISTANT_USERNAME`, and `ASSISTANT_PASSWORD`.
+
+The workflow runs tests that create and delete microsite test data. Use a dedicated
+test account and API key, and ensure the GitHub-hosted runner can reach the microsite.
+Consider requiring approval for the `microsite-live` environment before runs.
+
 ## Coverage
 
 - Contacts API import for subscribed, pending, and unsubscribed contacts; retrieval; duplicate

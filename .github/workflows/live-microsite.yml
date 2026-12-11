@@ -1,0 +1,46 @@
+name: Live microsite tests
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-microsite-tests
+  cancel-in-progress: false
+
+jobs:
+  robot-tests:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: microsite-live
+    timeout-minutes: 30
+    env:
+      MICROSITE_URL: ${{ vars.MICROSITE_URL }}
+      APP_API_KEY: ${{ secrets.APP_API_KEY }}
+      ASSISTANT_USERNAME: ${{ secrets.ASSISTANT_USERNAME }}
+      ASSISTANT_PASSWORD: ${{ secrets.ASSISTANT_PASSWORD }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Check configuration
+        shell: bash
+        run: |
+          test -n "$MICROSITE_URL" || { echo "::error::Set the MICROSITE_URL environment variable"; exit 1; }
+          test -n "$APP_API_KEY" || { echo "::error::Set the APP_API_KEY secret"; exit 1; }
+          test -n "$ASSISTANT_USERNAME" || { echo "::error::Set the ASSISTANT_USERNAME secret"; exit 1; }
+          test -n "$ASSISTANT_PASSWORD" || { echo "::error::Set the ASSISTANT_PASSWORD secret"; exit 1; }
+
+      - name: Run Robot Framework tests
+        run: python -m robot --outputdir results Tests
