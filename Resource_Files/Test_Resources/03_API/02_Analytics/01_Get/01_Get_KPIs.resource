@@ -4,6 +4,7 @@ Documentation    Numbered test data and scenarios for microsite sales KPI API te
 
 Library    Collections
 Library    DateTime
+Resource    ../../../../API/Microsite_Contacts.resource
 Resource    ../../../../API/Microsite_Analytics.resource
 
 
@@ -25,10 +26,12 @@ ${01 PREFIX}=    03api08kpi
 
 *** Keywords ***
 Create Test Orders For KPI Retrieval
-    [Documentation]    Creates the supplied test orders with the current purchase date.
+    [Documentation]    Clears prior test data and creates orders with the current purchase date.
     ...                Arguments:
     ...                - *orders*: List of order dictionaries without purchase dates.
-    [Arguments]    ${orders}
+    ...                - *prefix*: Prefix for clearing data left by an earlier attempt.
+    [Arguments]    ${orders}    ${prefix}
+    Microsite DELETE Test Data    prefix=${prefix}
     ${purchase date}=    Get Current Date    result_format=%Y-%m-%d
     FOR    ${order}    IN    @{orders}
         ${order data}=    Copy Dictionary    ${order}

@@ -18,14 +18,17 @@ Test Template    Import Microsite Contact And Verify It Is Stored
 Import Subscribed Contact And Expect 200 Response
 ...    contact data=${01 TEST CONTACT}
     [Documentation]    Imports a subscribed contact and confirms it is returned by the contacts API.
+    [Setup]    Microsite DELETE Test Data    prefix=${01 PREFIX}
     [Teardown]    Microsite DELETE Test Data    prefix=${01 PREFIX}
 
 Import Pending Contact And Expect 200 Response
 ...    contact data=${02 TEST CONTACT}
     [Documentation]    Imports a pending contact and confirms it is returned by the contacts API.
+    [Setup]    Microsite DELETE Test Data    prefix=${02 PREFIX}
     [Teardown]    Microsite DELETE Test Data    prefix=${02 PREFIX}
 
 Import Unsubscribed Contact And Expect 200 Response
 ...    contact data=${03 TEST CONTACT}
     [Documentation]    Imports an unsubscribed contact and confirms it is returned by the contacts API.
+    [Setup]    Microsite DELETE Test Data    prefix=${03 PREFIX}
     [Teardown]    Microsite DELETE Test Data    prefix=${03 PREFIX}

@@ -2,6 +2,7 @@
 Documentation    Shared microsite page navigation and input keywords.
 
 Library    SeleniumLibrary
+Resource    ../../Global_Test_Resources/Browser.resource
 Resource    ../../Global_Test_Resources/Test_Parameters.resource
 Resource    ../../Global_Test_Resources/Test_Errors.resource
 
@@ -13,6 +14,7 @@ Load Page And Validate Element
     ...                - *url*: Full page URL.
     ...                - *page element*: Locator unique to the requested page.
     [Arguments]    ${url}    ${page element}
+    Browser Session Is Responsive
     Go To    ${url}
     Wait Until Element Is Visible    ${page element}
     ...    timeout=${TIMEOUT MEDIUM}

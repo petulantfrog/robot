@@ -17,7 +17,9 @@ Test Tags    UI    Home    Smoke
 *** Test Cases ***
 Dashboard Shows KPI Values For Test Orders
     [Documentation]    Confirms the dashboard displays the expected totals for two isolated orders.
-    [Setup]    Create Dashboard Test Orders    orders=${01 TEST ORDERS}
+    [Setup]    Create Dashboard Test Orders
+    ...    orders=${01 TEST ORDERS}
+    ...    prefix=${01 PREFIX}
     Dashboard KPI Values Should Match Test Data    sku prefix=${01 PREFIX}
     ...    expected kpis=${01 EXPECTED KPIS}
     [Teardown]    Microsite DELETE Test Data    prefix=${01 PREFIX}

@@ -17,11 +17,15 @@ Test Template    Verify Contact Is Returned By Microsite GET Response
 Get Subscribed Contact And Expect 200 Response
 ...    contact data=${01 TEST CONTACT}
     [Documentation]    Retrieves the subscribed contact and confirms the GET response contains its details.
-    [Setup]    Create Contact For Microsite GET Test    contact data=${01 TEST CONTACT}
+    [Setup]    Create Contact For Microsite GET Test
+    ...    contact data=${01 TEST CONTACT}
+    ...    prefix=${01 PREFIX}
     [Teardown]    Microsite DELETE Test Data    prefix=${01 PREFIX}
 
 Get Pending Contact And Expect 200 Response
 ...    contact data=${02 TEST CONTACT}
     [Documentation]    Retrieves the pending contact and confirms the GET response contains its details.
-    [Setup]    Create Contact For Microsite GET Test    contact data=${02 TEST CONTACT}
+    [Setup]    Create Contact For Microsite GET Test
+    ...    contact data=${02 TEST CONTACT}
+    ...    prefix=${02 PREFIX}
     [Teardown]    Microsite DELETE Test Data    prefix=${02 PREFIX}

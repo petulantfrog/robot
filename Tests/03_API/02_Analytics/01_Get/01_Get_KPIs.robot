@@ -16,7 +16,9 @@ Test Tags    API    Home    Smoke
 *** Test Cases ***
 Get All-Time KPIs And Expect 200 Response
     [Documentation]    Validates all returned KPIs against the known totals for two isolated orders.
-    [Setup]    Create Test Orders For KPI Retrieval    orders=${01 TEST ORDERS}
+    [Setup]    Create Test Orders For KPI Retrieval
+    ...    orders=${01 TEST ORDERS}
+    ...    prefix=${01 PREFIX}
     Verify Microsite KPI Response
     ...    days=all
     ...    sku prefix=${01 PREFIX}

@@ -21,10 +21,12 @@ ${02 PREFIX}=    03api07getpending
 
 *** Keywords ***
 Create Contact For Microsite GET Test
-    [Documentation]    Imports one contact as setup for a contacts GET test.
+    [Documentation]    Cleans and imports one contact as setup for a contacts GET test.
     ...                Arguments:
-    ...                - *contact data*: Contact dictionary to import before retrieval.
-    [Arguments]    ${contact data}
+    ...                - *contact data*: Contact dictionary to import.
+    ...                - *prefix*: Prefix for clearing data left by an earlier attempt.
+    [Arguments]    ${contact data}    ${prefix}
+    Microsite DELETE Test Data    prefix=${prefix}
     VAR  @{contacts}    ${contact data}
     Microsite POST Import Contacts    contact data=${contacts}
     ...    expected http response=200

@@ -28,10 +28,10 @@ Login To Microsite
     ...    error=Microsite sign-in: Waited ${TIMEOUT MEDIUM}: ${ERROR PAGE ELEMENT}
 
 Open Microsite Login Page
-    [Documentation]    Opens the contacts page, applying optional browser options from the environment.
-    ${options}=    Get Environment Variable    BROWSER_OPTIONS    default=${EMPTY}
-    IF    $options
-        Open Browser    url=${MICROSITE URL}/contacts    browser=${BROWSER}    options=${options}
+    [Documentation]    Opens the contacts page with optional browser options from the environment.
+    ${browser options}=    Get Environment Variable    BROWSER_OPTIONS    default=${EMPTY}
+    IF    $browser_options
+        Open Browser    url=${MICROSITE URL}/contacts    browser=${BROWSER}    options=${browser options}
     ELSE
         Open Browser    url=${MICROSITE URL}/contacts    browser=${BROWSER}
     END

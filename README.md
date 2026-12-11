@@ -60,6 +60,12 @@ Set `MICROSITE_URL` without a trailing slash; the test resources append route pa
 The workflow runs tests that create and delete microsite test data. Use a dedicated
 test account and API key, and ensure the GitHub-hosted runner can reach the microsite.
 Consider requiring approval for the `microsite-live` environment before runs.
+The workflow checks connectivity before testing, uses headless Chrome, and retries
+failed Robot tests once. API requests have a 15-second timeout; test setup clears its
+unique data prefix before creating records so retries start cleanly. UI page navigation
+checks the browser session and signs in again if it is unresponsive. Retries only help
+with transient failures; the microsite must still be reachable from GitHub-hosted
+runners.
 It configures Chrome headless for the runner; local runs remain headed unless
 `BROWSER_OPTIONS` is set in the environment.
 

@@ -4,6 +4,7 @@ Documentation    Numbered order data and scenario for dashboard KPI presentation
 
 Library    Collections
 Library    DateTime
+Resource    ../../../API/Microsite_Contacts.resource
 Resource    ../../../API/Microsite_Analytics.resource
 Resource    ../../../UI/Home/Home_Actions.resource
 
@@ -26,10 +27,12 @@ ${01 PREFIX}=    04ui01kpi
 
 *** Keywords ***
 Create Dashboard Test Orders
-    [Documentation]    Creates the supplied test orders with the current purchase date.
+    [Documentation]    Clears prior test data and creates orders with the current purchase date.
     ...                Arguments:
     ...                - *orders*: Test order dictionaries without purchase dates.
-    [Arguments]    ${orders}
+    ...                - *prefix*: Prefix for clearing data left by an earlier attempt.
+    [Arguments]    ${orders}    ${prefix}
+    Microsite DELETE Test Data    prefix=${prefix}
     ${purchase date}=    Get Current Date    result_format=%Y-%m-%d
     FOR    ${order}    IN    @{orders}
         ${order data}=    Copy Dictionary    ${order}
