@@ -41,6 +41,12 @@ robot --outputdir results Tests\04_UI
 
 The UI suites use Chrome and Selenium Manager to locate a compatible driver.
 
+For local checks against a live microsite, run `.\run-live-ui.ps1` from PowerShell.
+It prompts for the microsite URL and test login, then runs the non-data-creating UI
+page checks in `00_Essentials` and `01_Contacts`. It creates `.venv` and installs
+requirements if needed. API tests and the dashboard KPI test are intentionally not
+included because they create and clean up microsite data.
+
 ## GitHub Actions
 
 The `Live microsite tests` workflow runs manually from the Actions tab and only on

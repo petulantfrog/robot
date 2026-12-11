@@ -3,7 +3,7 @@ Documentation    Shared selectors used by microsite authentication and navigatio
 
 
 *** Variables ***
-${LOGIN USERNAME INPUT}=    xpath://*[@id="username"]
-${LOGIN PASSWORD INPUT}=    xpath://*[@id="password"]
-${LOGIN SUBMIT BUTTON}=    xpath://*[@id="login-form"]//button[@type="submit"]
-${MICROSITE SIGNED-IN MARKER}=    xpath://*[@id="app-sign-out"]
+${LOGIN USERNAME INPUT}=    //input[@id="username"]
+${LOGIN PASSWORD INPUT}=    //input[@id="password"]
+${LOGIN SUBMIT BUTTON}=    //form[@id="login-form"]//button[@type="submit"]
+${MICROSITE SIGNED IN MARKER}=    //button[@id="app-sign-out"]
