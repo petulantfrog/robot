@@ -50,9 +50,12 @@ the `main` branch. In repository settings, create an environment named
 - Environment variable `MICROSITE_URL` with the microsite root URL.
 - Environment secrets `APP_API_KEY`, `ASSISTANT_USERNAME`, and `ASSISTANT_PASSWORD`.
 
+Set `MICROSITE_URL` without a trailing slash; the test resources append route paths.
 The workflow runs tests that create and delete microsite test data. Use a dedicated
 test account and API key, and ensure the GitHub-hosted runner can reach the microsite.
 Consider requiring approval for the `microsite-live` environment before runs.
+It configures Chrome headless for the runner; local runs remain headed unless
+`BROWSER_OPTIONS` is set in the environment.
 
 ## Coverage
 

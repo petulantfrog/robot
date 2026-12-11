@@ -16,8 +16,7 @@ Login To Microsite
     ${password}=    Get Environment Variable    ASSISTANT_PASSWORD    default=${EMPTY}
     Should Not Be Empty    ${username}    msg=Set ASSISTANT_USERNAME before running microsite UI tests.
     Should Not Be Empty    ${password}    msg=Set ASSISTANT_PASSWORD before running microsite UI tests.
-    Open Browser    url=${MICROSITE URL}/contacts    browser=${BROWSER}
-    Set Window Size    1440    900
+    Open Microsite Login Page
     Wait Until Element Is Visible    ${LOGIN USERNAME INPUT}
     ...    timeout=${TIMEOUT MEDIUM}
     ...    error=Microsite sign-in form: Waited ${TIMEOUT MEDIUM}: ${ERROR INPUT NOT FOUND}
@@ -27,3 +26,13 @@ Login To Microsite
     Wait Until Element Is Visible    ${MICROSITE SIGNED-IN MARKER}
     ...    timeout=${TIMEOUT MEDIUM}
     ...    error=Microsite sign-in: Waited ${TIMEOUT MEDIUM}: ${ERROR PAGE ELEMENT}
+
+Open Microsite Login Page
+    [Documentation]    Opens the contacts page, applying optional browser options from the environment.
+    ${options}=    Get Environment Variable    BROWSER_OPTIONS    default=${EMPTY}
+    IF    $options
+        Open Browser    url=${MICROSITE URL}/contacts    browser=${BROWSER}    options=${options}
+    ELSE
+        Open Browser    url=${MICROSITE URL}/contacts    browser=${BROWSER}
+    END
+    Set Window Size    1440    900
