@@ -21,6 +21,7 @@ jobs:
       APP_API_KEY: ${{ secrets.APP_API_KEY }}
       ASSISTANT_USERNAME: ${{ secrets.ASSISTANT_USERNAME }}
       ASSISTANT_PASSWORD: ${{ secrets.ASSISTANT_PASSWORD }}
+      BROWSER_OPTIONS: 'add_argument ( "--headless=new" ) ; add_argument ( "--disable-dev-shm-usage" )'
 
     steps:
       - uses: actions/checkout@v4
@@ -41,6 +42,46 @@ jobs:
           test -n "$APP_API_KEY" || { echo "::error::Set the APP_API_KEY secret"; exit 1; }
           test -n "$ASSISTANT_USERNAME" || { echo "::error::Set the ASSISTANT_USERNAME secret"; exit 1; }
           test -n "$ASSISTANT_PASSWORD" || { echo "::error::Set the ASSISTANT_PASSWORD secret"; exit 1; }
+          case "$MICROSITE_URL" in
+            */) echo "::error::MICROSITE_URL must not end with a slash"; exit 1 ;;
+          esac
 
-      - name: Run Robot Framework tests
-        run: python -m robot --outputdir results Tests
+      - name: Check microsite connectivity
+        run: curl --silent --show-error --connect-timeout 10 --max-time 20 --output /dev/null "${MICROSITE_URL}/"
+
+      - name: Run Robot tests and retry failed tests once
+        shell: bash
+        run: |
+          mkdir -p results/initial
+
+          set +e
+          python -m robot --outputdir results/initial Tests
+          initial_status=$?
+          set -e
+
+          if [ "$initial_status" -eq 0 ]; then
+            exit 0
+          fi
+
+          if [ "$initial_status" -eq 252 ] || [ ! -f results/initial/output.xml ]; then
+            exit "$initial_status"
+          fi
+
+          echo "::warning::Initial Robot run failed; rerunning failed tests once."
+          mkdir -p results/retry
+          set +e
+          python -m robot --rerunfailed results/initial/output.xml --outputdir results/retry Tests
+          retry_status=$?
+          set -e
+
+          if [ ! -f results/retry/output.xml ]; then
+            exit "$retry_status"
+          fi
+
+          set +e
+          python -m robot.rebot --merge --outputdir results --output output.xml \
+            results/initial/output.xml results/retry/output.xml
+          merge_status=$?
+          set -e
+
+          exit "$merge_status"

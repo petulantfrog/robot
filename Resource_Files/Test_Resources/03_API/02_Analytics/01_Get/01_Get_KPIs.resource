@@ -4,6 +4,7 @@ Documentation    Numbered test data and scenarios for microsite sales KPI API te
 
 Library    Collections
 Library    DateTime
+Resource    ../../../../API/Microsite_Contacts.resource
 Resource    ../../../../API/Microsite_Analytics.resource
 
 
@@ -24,14 +25,13 @@ ${01 PREFIX}=    03api08kpi
 
 
 *** Keywords ***
-Create Orders And Validate Microsite KPI Response
-    [Documentation]    Creates the supplied test orders and validates every returned KPI.
+Create Test Orders For KPI Retrieval
+    [Documentation]    Clears prior test data and creates orders with the current purchase date.
     ...                Arguments:
     ...                - *orders*: List of order dictionaries without purchase dates.
-    ...                - *days*: KPI reporting period, or all.
-    ...                - *sku prefix*: Prefix isolating the test orders.
-    ...                - *expected kpis*: Expected KPI values.
-    [Arguments]    ${orders}    ${days}    ${sku prefix}    ${expected kpis}
+    ...                - *prefix*: Prefix for clearing data left by an earlier attempt.
+    [Arguments]    ${orders}    ${prefix}
+    Microsite DELETE Test Data    prefix=${prefix}
     ${purchase date}=    Get Current Date    result_format=%Y-%m-%d
     FOR    ${order}    IN    @{orders}
         ${order data}=    Copy Dictionary    ${order}
@@ -39,6 +39,14 @@ Create Orders And Validate Microsite KPI Response
         Microsite POST Create Order    order data=${order data}
         ...    expected http response=200
     END
+
+Verify Microsite KPI Response
+    [Documentation]    Retrieves KPI values and validates them against the expected values.
+    ...                Arguments:
+    ...                - *days*: KPI reporting period, or all.
+    ...                - *sku prefix*: Prefix isolating the test orders.
+    ...                - *expected kpis*: Expected KPI values.
+    [Arguments]    ${days}    ${sku prefix}    ${expected kpis}
     ${response}=    Microsite GET KPIs    days=${days}    sku prefix=${sku prefix}
     ...    expected http response=200
     VAR    ${actual KPIs}    ${response.json()}

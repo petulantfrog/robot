@@ -41,7 +41,9 @@ Import Microsite Contact For Duplicate Test
     [Documentation]    Creates the existing contact required by a duplicate-import test.
     ...                Arguments:
     ...                - *contact data*: Contact to provision before the duplicate request.
-    [Arguments]    ${contact data}
+    ...                - *prefix*: Prefix for clearing data left by an earlier attempt.
+    [Arguments]    ${contact data}    ${prefix}
+    Microsite DELETE Test Data    prefix=${prefix}
     ${contacts}=    Create List    ${contact data}
     Microsite POST Import Contacts    contact data=${contacts}    expected http response=200
 

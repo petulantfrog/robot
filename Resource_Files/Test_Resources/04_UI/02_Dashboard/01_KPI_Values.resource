@@ -4,6 +4,7 @@ Documentation    Numbered order data and scenario for dashboard KPI presentation
 
 Library    Collections
 Library    DateTime
+Resource    ../../../API/Microsite_Contacts.resource
 Resource    ../../../API/Microsite_Analytics.resource
 Resource    ../../../UI/Home/Home_Actions.resource
 
@@ -25,13 +26,13 @@ ${01 PREFIX}=    04ui01kpi
 
 
 *** Keywords ***
-Create Dashboard Orders And Verify KPI Values
-    [Documentation]    Creates isolated orders and verifies all four dashboard KPI values.
+Create Dashboard Test Orders
+    [Documentation]    Clears prior test data and creates orders with the current purchase date.
     ...                Arguments:
     ...                - *orders*: Test order dictionaries without purchase dates.
-    ...                - *sku prefix*: Prefix isolating the test orders.
-    ...                - *expected kpis*: Expected values keyed by dashboard data-testid.
-    [Arguments]    ${orders}    ${sku prefix}    ${expected kpis}
+    ...                - *prefix*: Prefix for clearing data left by an earlier attempt.
+    [Arguments]    ${orders}    ${prefix}
+    Microsite DELETE Test Data    prefix=${prefix}
     ${purchase date}=    Get Current Date    result_format=%Y-%m-%d
     FOR    ${order}    IN    @{orders}
         ${order data}=    Copy Dictionary    ${order}
@@ -39,5 +40,3 @@ Create Dashboard Orders And Verify KPI Values
         Microsite POST Create Order    order data=${order data}
         ...    expected http response=200
     END
-    Dashboard KPI Values Should Match Test Data    sku prefix=${sku prefix}
-    ...    expected kpis=${expected kpis}

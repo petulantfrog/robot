@@ -21,13 +21,21 @@ ${02 PREFIX}=    03api07getpending
 
 
 *** Keywords ***
-Create Contact And Verify Microsite GET Response
-    [Documentation]    Imports one contact and verifies it is returned by the contacts GET endpoint.
+Create Contact For Microsite GET Test
+    [Documentation]    Cleans and imports one contact as setup for a contacts GET test.
     ...                Arguments:
-    ...                - *contact data*: Contact dictionary to import and retrieve.
-    [Arguments]    ${contact data}
+    ...                - *contact data*: Contact dictionary to import.
+    ...                - *prefix*: Prefix for clearing data left by an earlier attempt.
+    [Arguments]    ${contact data}    ${prefix}
+    Microsite DELETE Test Data    prefix=${prefix}
     ${contacts}=    Create List    ${contact data}
     Microsite POST Import Contacts    contact data=${contacts}
     ...    expected http response=200
+
+Verify Contact Is Returned By Microsite GET Response
+    [Documentation]    Retrieves contacts and verifies the response contains the requested contact.
+    ...                Arguments:
+    ...                - *contact data*: Contact dictionary expected in the GET response.
+    [Arguments]    ${contact data}
     ${response}=    Microsite GET Contacts    expected http response=200
     Should Contain    ${response.json()}    ${contact data}
