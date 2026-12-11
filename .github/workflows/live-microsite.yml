@@ -21,6 +21,7 @@ jobs:
       APP_API_KEY: ${{ secrets.APP_API_KEY }}
       ASSISTANT_USERNAME: ${{ secrets.ASSISTANT_USERNAME }}
       ASSISTANT_PASSWORD: ${{ secrets.ASSISTANT_PASSWORD }}
+      BROWSER_OPTIONS: 'add_argument ( "--headless=new" ) ; add_argument ( "--disable-dev-shm-usage" )'
 
     steps:
       - uses: actions/checkout@v4
@@ -41,6 +42,9 @@ jobs:
           test -n "$APP_API_KEY" || { echo "::error::Set the APP_API_KEY secret"; exit 1; }
           test -n "$ASSISTANT_USERNAME" || { echo "::error::Set the ASSISTANT_USERNAME secret"; exit 1; }
           test -n "$ASSISTANT_PASSWORD" || { echo "::error::Set the ASSISTANT_PASSWORD secret"; exit 1; }
+          case "$MICROSITE_URL" in
+            */) echo "::error::MICROSITE_URL must not end with a slash"; exit 1 ;;
+          esac
 
       - name: Run Robot Framework tests
         run: python -m robot --outputdir results Tests
