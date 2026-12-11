@@ -1,0 +1,6 @@
+robotframework>=7.0,<8.0
+robotframework-seleniumlibrary
+robotframework-requests
+robotframework-jsonlibrary
+jsonpath-ng
+jsonschema
