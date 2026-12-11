@@ -2,7 +2,6 @@
 Documentation    Numbered test data and scenarios for retrieving contacts from the microsite contacts API.
 ...              Each test creates its own contact and removes it during teardown.
 
-Library    Collections
 Resource    ../../../../API/Microsite_Contacts.resource
 
 
@@ -21,13 +20,19 @@ ${02 PREFIX}=    03api07getpending
 
 
 *** Keywords ***
-Create Contact And Verify Microsite GET Response
-    [Documentation]    Imports one contact and verifies it is returned by the contacts GET endpoint.
+Create Contact For Microsite GET Test
+    [Documentation]    Imports one contact as setup for a contacts GET test.
     ...                Arguments:
-    ...                - *contact data*: Contact dictionary to import and retrieve.
+    ...                - *contact data*: Contact dictionary to import before retrieval.
     [Arguments]    ${contact data}
-    ${contacts}=    Create List    ${contact data}
+    VAR  @{contacts}    ${contact data}
     Microsite POST Import Contacts    contact data=${contacts}
     ...    expected http response=200
+
+Verify Contact Is Returned By Microsite GET Response
+    [Documentation]    Retrieves contacts and verifies the response contains the requested contact.
+    ...                Arguments:
+    ...                - *contact data*: Contact dictionary expected in the GET response.
+    [Arguments]    ${contact data}
     ${response}=    Microsite GET Contacts    expected http response=200
     Should Contain    ${response.json()}    ${contact data}

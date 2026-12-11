@@ -15,8 +15,9 @@ Test Tags    API    Home    Smoke
 
 *** Test Cases ***
 Get All-Time KPIs And Expect 200 Response
-    [Documentation]    Creates two isolated orders and validates every returned KPI against their known totals.
-    Create Orders And Validate Microsite KPI Response    orders=${01 TEST ORDERS}
+    [Documentation]    Validates all returned KPIs against the known totals for two isolated orders.
+    [Setup]    Create Test Orders For KPI Retrieval    orders=${01 TEST ORDERS}
+    Verify Microsite KPI Response
     ...    days=all
     ...    sku prefix=${01 PREFIX}
     ...    expected kpis=${01 EXPECTED KPIS}

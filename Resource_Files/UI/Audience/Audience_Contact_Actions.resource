@@ -2,7 +2,6 @@
 Documentation    Actions for creating, searching, filtering, and deleting microsite contacts.
 ...              Selectors are defined in Audience_Contact_Components.resource.
 
-Library    Collections
 Library    SeleniumLibrary
 Resource    ../../Global_Test_Resources/Test_Parameters.resource
 Resource    ../../Global_Test_Resources/Test_Errors.resource
@@ -23,18 +22,16 @@ Create Microsite Contact In Modal
     Wait Until Element Is Visible    ${ADD CONTACT MODAL}
     ...    timeout=${TIMEOUT SHORT}
     ...    error=Add contact dialog: Waited ${TIMEOUT SHORT}: ${ERROR PAGE ELEMENT}
-    ${first name}=    Get From Dictionary    ${contact data}    first_name
-    ${email}=    Get From Dictionary    ${contact data}    email
-    ${opt-in status}=    Get From Dictionary    ${contact data}    opt_in_status
-    Input Text In Element    element=${CONTACT FIRST NAME INPUT}    text=${first name}
-    Input Text In Element    element=${CONTACT EMAIL INPUT}    text=${email}
-    Select From List By Value    ${CONTACT OPT-IN STATUS}    ${opt-in status}
+    Input Text In Element    element=${CONTACT FIRST NAME INPUT}    text=${contact data}[first_name]
+    Input Text In Element    element=${CONTACT EMAIL INPUT}    text=${contact data}[email]
+    Select From List By Value    ${CONTACT OPT IN STATUS}    ${contact data}[opt_in_status]
     Click Button    ${ADD CONTACT MODAL BUTTON}
     IF    $expected_error is None
         Wait Until Element Is Not Visible    ${ADD CONTACT MODAL}
         ...    timeout=${TIMEOUT MEDIUM}
         ...    error=Contact dialog: Waited ${TIMEOUT MEDIUM}: ${ERROR MODAL STILL OPEN}
-        Wait Until Element Contains    ${CONTACT PAGE STATUS}    ${first name} was added to contacts.
+        Wait Until Element Contains    ${CONTACT PAGE STATUS}
+        ...    ${contact data}[first_name] was added to contacts.
         ...    timeout=${TIMEOUT MEDIUM}
         ...    error=Contact creation: Waited ${TIMEOUT MEDIUM}: ${ERROR PAGE ELEMENT}
     ELSE

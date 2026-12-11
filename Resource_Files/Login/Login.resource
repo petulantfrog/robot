@@ -24,6 +24,6 @@ Login To Microsite
     Input Text    ${LOGIN USERNAME INPUT}    ${username}
     Input Text    ${LOGIN PASSWORD INPUT}    ${password}
     Click Button    ${LOGIN SUBMIT BUTTON}
-    Wait Until Element Is Visible    ${MICROSITE SIGNED-IN MARKER}
+    Wait Until Element Is Visible    ${MICROSITE SIGNED IN MARKER}
     ...    timeout=${TIMEOUT MEDIUM}
     ...    error=Microsite sign-in: Waited ${TIMEOUT MEDIUM}: ${ERROR PAGE ELEMENT}
