@@ -2,7 +2,6 @@
 Documentation    Numbered test data and scenarios for retrieving contacts from the microsite contacts API.
 ...              Each test creates its own contact and removes it during teardown.
 
-Library    Collections
 Resource    ../../../../API/Microsite_Contacts.resource
 
 
@@ -28,7 +27,7 @@ Create Contact For Microsite GET Test
     ...                - *prefix*: Prefix for clearing data left by an earlier attempt.
     [Arguments]    ${contact data}    ${prefix}
     Microsite DELETE Test Data    prefix=${prefix}
-    ${contacts}=    Create List    ${contact data}
+    VAR  @{contacts}    ${contact data}
     Microsite POST Import Contacts    contact data=${contacts}
     ...    expected http response=200
 

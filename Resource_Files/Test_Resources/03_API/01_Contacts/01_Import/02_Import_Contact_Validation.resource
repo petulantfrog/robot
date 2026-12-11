@@ -44,7 +44,7 @@ Import Microsite Contact For Duplicate Test
     ...                - *prefix*: Prefix for clearing data left by an earlier attempt.
     [Arguments]    ${contact data}    ${prefix}
     Microsite DELETE Test Data    prefix=${prefix}
-    ${contacts}=    Create List    ${contact data}
+    VAR    @{contacts}    ${contact data}
     Microsite POST Import Contacts    contact data=${contacts}    expected http response=200
 
 Reject Duplicate Microsite Contact
@@ -52,7 +52,7 @@ Reject Duplicate Microsite Contact
     ...                Arguments:
     ...                - *contact data*: Duplicate contact request.
     [Arguments]    ${contact data}
-    ${contacts}=    Create List    ${contact data}
+    VAR    @{contacts}    ${contact data}
     ${response}=    Microsite POST Import Contacts    contact data=${contacts}
     ...    expected http response=409
     Should Contain    ${response.text}    exists

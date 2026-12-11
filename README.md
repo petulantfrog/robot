@@ -41,6 +41,12 @@ robot --outputdir results Tests\04_UI
 
 The UI suites use Chrome and Selenium Manager to locate a compatible driver.
 
+For local checks against a live microsite, run `.\run-live-ui.ps1` from PowerShell.
+It prompts for the microsite URL and test login, then runs the non-data-creating UI
+page checks in `00_Essentials` and `01_Contacts`. It creates `.venv` and installs
+requirements if needed. API tests and the dashboard KPI test are intentionally not
+included because they create and clean up microsite data.
+
 ## GitHub Actions
 
 The `Live microsite tests` workflow runs manually from the Actions tab and only on
@@ -50,15 +56,18 @@ the `main` branch. In repository settings, create an environment named
 - Environment variable `MICROSITE_URL` with the microsite root URL.
 - Environment secrets `APP_API_KEY`, `ASSISTANT_USERNAME`, and `ASSISTANT_PASSWORD`.
 
+Set `MICROSITE_URL` without a trailing slash; the test resources append route paths.
 The workflow runs tests that create and delete microsite test data. Use a dedicated
 test account and API key, and ensure the GitHub-hosted runner can reach the microsite.
 Consider requiring approval for the `microsite-live` environment before runs.
-Set `MICROSITE_URL` without a trailing slash. The workflow checks connectivity before
-testing, uses headless Chrome, and retries failed Robot tests once. API requests have a
-15-second timeout; test setup clears its unique data prefix before creating records so
-retries start cleanly. UI page navigation checks the browser session and signs in again
-if it is unresponsive. Retries only help with transient failures; the microsite must
-still be reachable from GitHub-hosted runners.
+The workflow checks connectivity before testing, uses headless Chrome, and retries
+failed Robot tests once. API requests have a 15-second timeout; test setup clears its
+unique data prefix before creating records so retries start cleanly. UI page navigation
+checks the browser session and signs in again if it is unresponsive. Retries only help
+with transient failures; the microsite must still be reachable from GitHub-hosted
+runners.
+It configures Chrome headless for the runner; local runs remain headed unless
+`BROWSER_OPTIONS` is set in the environment.
 
 ## Coverage
 

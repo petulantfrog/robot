@@ -14,7 +14,7 @@ Generate API Headers
     [Documentation]    Creates API headers and an HTTP session for use by a test suite.
     ${api key}=    Get Environment Variable    APP_API_KEY    default=${EMPTY}
     Should Not Be Empty    ${api key}    msg=Set APP_API_KEY before running microsite tests.
-    VAR    &{API HEADERS}    X-API-Key=${api key}    scope=SUITE
+    VAR    &{API HEADERS}    X-API-Key=${api key}    scope=SUITE    # robocop: off=VAR05
     ${api request timeout}=    Convert To Number    ${API REQUEST TIMEOUT}
     Create Session    microsite    ${MICROSITE URL}    headers=${API HEADERS}
     ...    timeout=${api request timeout}

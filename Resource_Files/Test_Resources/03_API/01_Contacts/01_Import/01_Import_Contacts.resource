@@ -2,7 +2,6 @@
 Documentation    Numbered test data and scenarios for microsite contact imports.
 ...              Contact batches are created with the POST import API and removed by test teardown.
 
-Library    Collections
 Resource    ../../../../API/Microsite_Contacts.resource
 
 
@@ -25,13 +24,14 @@ ${03 PREFIX}=    03api03unsubscribed
 ...                     first_name=${03 PREFIX} Sam
 ...                     opt_in_status=unsubscribed
 
+
 *** Keywords ***
 Import Microsite Contact And Verify It Is Stored
     [Documentation]    Imports one contact and confirms it appears in the contacts API response.
     ...                Arguments:
     ...                - *contact data*: Microsite contact dictionary to import.
     [Arguments]    ${contact data}
-    ${contacts}=    Create List    ${contact data}
+    VAR    @{contacts}    ${contact data}
     ${response}=    Microsite POST Import Contacts    contact data=${contacts}
     ...    expected http response=200
     VAR    ${result}    ${response.json()}

@@ -3,7 +3,6 @@ Documentation    API keywords for microsite orders and analytics KPIs.
 ...              Requires API_Setup.resource to be imported by the suite before these keywords are called.
 
 Library    RequestsLibrary
-Library    Collections
 Resource    ../Global_Test_Resources/Test_Parameters.resource
 Resource    Response_Validation.resource
 
@@ -43,7 +42,7 @@ Microsite GET KPIs
     ...                - The API response object.
     [Arguments]    ${days}    ${sku prefix}    ${expected http response}=200
     VAR    ${endpoint}    ${MICROSITE URL}/api/analytics/kpis
-    ${params}=    Create Dictionary    days=${days}    sku_prefix=${sku prefix}
+    VAR    &{params}    days=${days}    sku_prefix=${sku prefix}
     VAR    ${payload}    ${params} on ${endpoint}
     Log    Sending GET request for KPI data: ${payload}
     ${response}=    GET    ${endpoint}
